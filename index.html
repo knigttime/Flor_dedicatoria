@@ -1,0 +1,57 @@
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Rincón de Paz Nocturna 🌙</title>
+    
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+    </head>
+    <body>
+
+    <div class="background"></div>
+
+    <!-- Capas de aurora boreal y efectos sutiles -->
+    <div class="aurora"></div>
+    <div class="mist"></div>
+    <div class="glow-center"></div>
+
+    <div class="overlay">
+        <div class="stars">
+        <div class="star" style="--x:6%;  --y:10%; --delay:0s;    --duration:2.4s; --float:2.0s;"></div>
+        <div class="star" style="--x:19%; --y:25%; --delay:0.9s;  --duration:3.3s; --float:2.6s;"></div>
+        <div class="star" style="--x:33%; --y:14%; --delay:1.6s;  --duration:2.9s; --float:2.2s;"></div>
+        <div class="star" style="--x:49%; --y:40%; --delay:0.5s;  --duration:4.1s; --float:3.0s;"></div>
+        <div class="star" style="--x:64%; --y:16%; --delay:2.3s;  --duration:2.1s; --float:1.8s;"></div>
+        <div class="star" style="--x:81%; --y:52%; --delay:1.3s;  --duration:3.6s; --float:2.4s;"></div>
+        <div class="star" style="--x:11%; --y:70%; --delay:3.1s;  --duration:2.7s; --float:2.3s;"></div>
+        <div class="star" style="--x:27%; --y:58%; --delay:1.9s;  --duration:3.2s; --float:2.1s;"></div>
+        <div class="star" style="--x:44%; --y:82%; --delay:0.7s;  --duration:3.0s; --float:2.7s;"></div>
+        <div class="star" style="--x:59%; --y:34%; --delay:2.5s;  --duration:2.2s; --float:1.9s;"></div>
+        </div>
+
+        <div id="message" class="message"></div>
+    </div>
+
+    <!-- Música descargada (MP3 local) -->
+    <audio id="peaceMusic" loop preload="auto">
+        <source src="assets/music/Yiruma, (이루마) - River Flows in You - YirumaVEVO.mp3" type="audio/mpeg">
+        Tu navegador no soporta audio.
+    </audio>
+
+    <script src="js/messages.js"></script>
+
+    <script>
+        const music = document.getElementById("peaceMusic");
+        music.volume = 0.15; // volumen suave
+
+        // Reproduce tras la primera interacción del usuario (clic en la página)
+        document.body.addEventListener('click', function startMusic() {
+        music.play().catch(e => console.log("Música iniciada tras clic:", e));
+        document.body.removeEventListener('click', startMusic);
+        }, { once: true });
+    </script>
+
+    </body>
+    </html>
